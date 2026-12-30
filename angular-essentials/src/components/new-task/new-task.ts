@@ -1,7 +1,7 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { TasksService } from '../../services/tasks';
+import { TasksService } from '../../services';
 
 /**
  * Displays a modal dialog form for creating a new task assigned to the active

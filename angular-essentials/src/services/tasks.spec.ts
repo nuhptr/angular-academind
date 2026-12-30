@@ -1,7 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Task } from '../models/task';
-import { TASK_STORAGE_TOKEN, TaskStoragePort } from '../models/task-storage';
+import { Task, TASK_STORAGE_TOKEN, TaskStoragePort } from '../models';
 import { TasksService } from './tasks';
 
 /**

@@ -1,9 +1,9 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 
-import { Task } from '../../models/task';
-import { TasksService } from '../../services/tasks';
-import { CardComponent } from '../shared/card/card';
+import { Task } from '../../models';
+import { TasksService } from '../../services';
+import { CardComponent } from '../shared';
 
 /**
  * Renders a single user task card with formatted due date and a completion

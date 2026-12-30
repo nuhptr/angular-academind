@@ -5,8 +5,8 @@ import {
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 
-import { LocalStorageTaskStorage } from '../data/local-storage-task-storage';
-import { TASK_STORAGE_TOKEN } from '../models/task-storage';
+import { LocalStorageTaskStorage } from '../data';
+import { TASK_STORAGE_TOKEN } from '../models';
 import { routes } from './app.routes';
 
 /**

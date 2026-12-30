@@ -40,9 +40,7 @@ export class TasksService {
    * Removes a completed task by its identifier and persists the updated list.
    */
   removeTask(taskId: string): void {
-    this.tasksSignal.update((currentTasks) =>
-      currentTasks.filter((task) => task.id !== taskId),
-    );
+    this.tasksSignal.update((currentTasks) => currentTasks.filter((task) => task.id !== taskId));
     this.taskStorage.saveTasks(this.tasksSignal());
   }
 
