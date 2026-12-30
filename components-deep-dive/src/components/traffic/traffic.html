@@ -1,0 +1,20 @@
+<div class="space-y-3">
+  <p class="text-xs text-violet-300/75">Last 7 days (requests / min)</p>
+
+  <div class="flex h-40 items-end justify-between gap-2 pt-2">
+    @for (point of trafficPoints; track point.id) {
+      <div class="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
+        <span class="text-[10px] text-violet-300/75">{{ point.value }}</span>
+        <div class="flex h-28 w-full items-end">
+          <div
+            [style.height]="getBarHeight(point)"
+            class="w-full rounded-t-md bg-linear-to-t from-violet-600 to-fuchsia-400 transition-all"
+          ></div>
+        </div>
+        <span class="text-[11px] font-medium text-violet-200/80">
+          {{ point.label }}
+        </span>
+      </div>
+    }
+  </div>
+</div>

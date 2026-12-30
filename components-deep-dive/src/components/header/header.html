@@ -1,0 +1,40 @@
+<header
+  class="border-b border-violet-500/20 bg-slate-950/70 backdrop-blur-sm"
+>
+  <div
+    class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6"
+  >
+    <div class="flex items-center gap-3">
+      <div
+        class="flex size-10 items-center justify-center rounded-lg bg-linear-to-br from-violet-500 to-fuchsia-500 font-bold text-white shadow-md shadow-violet-950/50"
+      >
+        SD
+      </div>
+      <div>
+        <h1 class="text-base font-semibold text-white">Server Dashboard</h1>
+        <p class="text-xs text-violet-300/75">
+          Components Deep Dive · Section 6
+        </p>
+      </div>
+    </div>
+
+    <nav class="flex items-center gap-4">
+      <a
+        href="#status"
+        class="hidden text-sm text-violet-200/80 transition hover:text-white sm:inline"
+      >
+        Status
+      </a>
+      <a
+        href="#tickets"
+        class="hidden text-sm text-violet-200/80 transition hover:text-white sm:inline"
+      >
+        Tickets
+      </a>
+      <button appButton type="button">
+        Logout
+        <span ngProjectAs="icon">↗</span>
+      </button>
+    </nav>
+  </div>
+</header>

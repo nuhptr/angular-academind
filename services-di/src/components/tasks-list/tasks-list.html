@@ -1,0 +1,36 @@
+<section class="rounded-xl border border-purple-500/30 bg-purple-950/40 p-6 shadow-lg">
+  <header class="mb-4 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 class="text-lg font-semibold text-purple-100">Tasks</h2>
+      <p class="text-xs text-purple-300/80">
+        Provides TASK_STATUS_OPTIONS via Element Injector to child TaskItemComponent
+      </p>
+    </div>
+
+    <select
+      aria-label="Filter tasks by status"
+      #filterSelect
+      (change)="onChangeTasksFilter(filterSelect.value)"
+      class="rounded-md border border-purple-400/30 bg-purple-950 px-3 py-1.5 text-sm text-purple-100 focus:border-amber-400 focus:outline-none"
+    >
+      <option value="all">All Statuses</option>
+      @for (option of taskStatusOptions; track option.value) {
+        <option [value]="option.value">{{ option.text }}</option>
+      }
+    </select>
+  </header>
+
+  @if (filteredTasks().length === 0) {
+    <p class="rounded-lg border border-dashed border-purple-400/25 py-8 text-center text-sm text-purple-300">
+      No tasks match the selected filter.
+    </p>
+  } @else {
+    <ul class="space-y-3">
+      @for (task of filteredTasks(); track task.id) {
+        <li>
+          <app-task-item [task]="task" />
+        </li>
+      }
+    </ul>
+  }
+</section>

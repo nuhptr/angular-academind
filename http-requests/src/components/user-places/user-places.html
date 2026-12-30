@@ -1,0 +1,26 @@
+<section class="rounded-2xl border border-amber-400/25 bg-purple-950/35 p-6">
+  <div class="mb-4">
+    <h2 class="text-xl font-bold text-amber-300">Your Favorite Places</h2>
+    <p class="text-xs text-purple-300/80">
+      Klik kartu untuk menghapus via <code>DELETE /api/user-places/:id</code> dengan optimistic update.
+    </p>
+  </div>
+
+  @if (isFetching() && !errorMessage()) {
+    <p class="py-6 text-center text-sm text-purple-300">Memuat favorit...</p>
+  } @else if (errorMessage()) {
+    <p class="rounded-lg border border-rose-500/40 bg-rose-950/40 p-4 text-sm text-rose-200">
+      {{ errorMessage() }}
+    </p>
+  } @else if (places().length > 0) {
+    <app-places-list
+      [places]="places()"
+      actionLabel="× Hapus dari Favorit"
+      (selectPlace)="onRemovePlace($event)"
+    />
+  } @else {
+    <p class="py-6 text-center text-sm text-purple-300/70">
+      Belum ada destinasi favorit. Pilih salah satu dari daftar di bawah.
+    </p>
+  }
+</section>

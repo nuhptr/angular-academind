@@ -1,0 +1,27 @@
+<aside class="rounded-xl border border-purple-500/20 bg-purple-950/40 p-4">
+  <h2 class="mb-3 text-xs font-semibold tracking-wider text-purple-300 uppercase">
+    Team Members
+  </h2>
+
+  <ul class="flex flex-col gap-2">
+    @for (user of users; track user.id) {
+      <li>
+        <a
+          [routerLink]="['/users', user.id, 'tasks']"
+          routerLinkActive="bg-purple-600/40 border-purple-400/60 text-white shadow-md"
+          class="flex items-center gap-3 rounded-lg border border-transparent bg-purple-900/30 px-3 py-2.5 text-sm text-purple-200 transition hover:border-purple-500/40 hover:bg-purple-800/40"
+        >
+          <span
+            class="flex size-9 shrink-0 items-center justify-center rounded-full bg-purple-500/30 text-xs font-bold text-purple-100"
+          >
+            {{ user.initials }}
+          </span>
+          <span class="min-w-0">
+            <span class="block truncate font-medium">{{ user.name }}</span>
+            <span class="block truncate text-xs text-purple-300/75">{{ user.role }}</span>
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+</aside>

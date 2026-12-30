@@ -1,0 +1,48 @@
+<main class="mx-auto max-w-4xl space-y-6 px-4 py-8">
+  <header class="text-center">
+    <p class="text-xs font-semibold uppercase tracking-widest text-amber-400">
+      Section 9 · Services &amp; Dependency Injection
+    </p>
+    <h1 class="mt-1 text-3xl font-bold text-purple-50">Task Tracker DI</h1>
+    <p class="mt-2 text-sm text-purple-300">
+      Root Injector (TasksService &amp; LoggingService) + Element Injector (TASK_STATUS_OPTIONS)
+    </p>
+  </header>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    <app-new-task />
+    <app-tasks-list />
+  </div>
+
+  <section class="rounded-xl border border-purple-500/30 bg-purple-950/40 p-6 shadow-lg">
+    <header class="mb-3 flex items-center justify-between">
+      <h2 class="text-base font-semibold text-purple-100">
+        Live LoggingService Output ({{ logs().length }})
+      </h2>
+      @if (logs().length > 0) {
+        <button
+          type="button"
+          (click)="onClearLogs()"
+          class="cursor-pointer rounded-md border border-purple-400/30 px-2.5 py-1 text-xs text-purple-200 transition hover:bg-purple-800/40"
+        >
+          Clear Logs
+        </button>
+      }
+    </header>
+
+    @if (logs().length === 0) {
+      <p class="text-xs text-purple-300/75">
+        Add a task or change a task status to observe service-into-service DI logging.
+      </p>
+    } @else {
+      <ul class="max-h-48 space-y-1.5 overflow-y-auto font-mono text-xs">
+        @for (logEntry of logs(); track logEntry.id) {
+          <li class="flex gap-3 rounded-md bg-purple-950/70 px-3 py-1.5 text-purple-200">
+            <span class="shrink-0 text-amber-300">[{{ logEntry.timestamp }}]</span>
+            <span>{{ logEntry.message }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</main>

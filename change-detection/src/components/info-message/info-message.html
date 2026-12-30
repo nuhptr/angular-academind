@@ -1,0 +1,15 @@
+<div class="mt-4 rounded-lg border border-emerald-400/25 bg-emerald-950/30 p-3 text-xs">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <span class="font-mono text-emerald-300">{{ debugOutput }}</span>
+    <button
+      type="button"
+      (click)="onLogActivity()"
+      class="cursor-pointer rounded-md border border-emerald-400/40 px-2.5 py-1 font-medium text-emerald-200 transition hover:bg-emerald-800/40"
+    >
+      Trigger Local Event
+    </button>
+  </div>
+  <p class="mt-1.5 text-purple-200/75">
+    With OnPush + Zoneless, counter updates in the parent do not re-evaluate this child view.
+  </p>
+</div>

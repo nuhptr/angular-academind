@@ -1,0 +1,16 @@
+<app-card>
+  <button
+    type="button"
+    (click)="onSelectUser()"
+    [class.bg-purple-600]="selected()"
+    [class.text-white]="selected()"
+    class="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left transition hover:bg-purple-700/70"
+  >
+    <span
+      class="flex size-9 shrink-0 items-center justify-center rounded-full bg-purple-800 text-xs font-bold text-purple-100"
+    >
+      {{ user().initials }}
+    </span>
+    <span class="truncate text-sm font-medium">{{ user().name }}</span>
+  </button>
+</app-card>

@@ -1,0 +1,28 @@
+<section class="rounded-xl border border-purple-500/20 bg-purple-950/40 p-6 shadow-lg">
+  <h2 class="text-lg font-semibold text-purple-100">Learning Resources</h2>
+  <p class="mt-1 text-sm text-purple-300/80">
+    Each external link uses <code class="text-purple-200">a[appSafeLink]</code> with
+    <code class="text-purple-200">LogDirective</code> composed as a host directive.
+  </p>
+
+  <ul class="mt-4 grid gap-3 sm:grid-cols-3">
+    @for (resource of resources; track resource.id) {
+      <li
+        class="rounded-lg border border-purple-500/20 bg-purple-900/30 p-4 transition hover:border-purple-400/50"
+      >
+        <a
+          [href]="resource.url"
+          [appSafeLink]="resource.queryParam"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-medium text-purple-200 underline decoration-purple-400/60 underline-offset-4 hover:text-white"
+        >
+          {{ resource.title }}
+        </a>
+        <p class="mt-2 text-xs leading-relaxed text-purple-300/80">
+          {{ resource.description }}
+        </p>
+      </li>
+    }
+  </ul>
+</section>

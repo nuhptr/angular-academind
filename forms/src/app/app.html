@@ -1,0 +1,47 @@
+<main class="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-4 py-10">
+  <header class="space-y-2 text-center">
+    <p class="text-xs font-semibold tracking-widest text-amber-400 uppercase">
+      Section 13 — Angular Forms Lab
+    </p>
+    <h1 class="text-3xl font-bold text-white">Template-Driven &amp; Reactive Forms</h1>
+    <p class="text-sm text-purple-300/80">
+      Switch tabs below to compare <code class="text-amber-300">FormsModule</code> with
+      <code class="text-amber-300">ReactiveFormsModule</code>, custom sync/async validators, and
+      nested form structures.
+    </p>
+  </header>
+
+  <nav
+    aria-label="Form examples"
+    class="grid gap-2 rounded-xl border border-purple-500/25 bg-purple-950/50 p-1.5 sm:grid-cols-3"
+  >
+    @for (tabItem of tabs; track tabItem.id) {
+      <button
+        type="button"
+        (click)="selectTab(tabItem.id)"
+        [class]="
+          activeTab() === tabItem.id
+            ? 'rounded-lg bg-linear-to-r from-amber-500 to-orange-500 px-3 py-2 text-left text-slate-950 shadow-sm transition'
+            : 'rounded-lg px-3 py-2 text-left text-purple-200 transition hover:bg-purple-900/50'
+        "
+      >
+        <span class="block text-sm font-semibold">{{ tabItem.label }}</span>
+        <span class="block text-xs opacity-75">{{ tabItem.badge }}</span>
+      </button>
+    }
+  </nav>
+
+  <section>
+    @switch (activeTab()) {
+      @case ('template-login') {
+        <app-template-login />
+      }
+      @case ('reactive-login') {
+        <app-reactive-login />
+      }
+      @case ('reactive-signup') {
+        <app-reactive-signup />
+      }
+    }
+  </section>
+</main>

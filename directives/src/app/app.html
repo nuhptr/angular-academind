@@ -1,0 +1,40 @@
+<main class="mx-auto flex min-h-screen max-w-4xl flex-col gap-6 px-6 py-10">
+  <header class="text-center">
+    <h1 class="bg-linear-to-r from-purple-200 to-fuchsia-300 bg-clip-text text-3xl font-bold text-transparent">
+      Directives Deep Dive
+    </h1>
+    <p class="mt-2 text-sm text-purple-300/80">
+      Attribute Directives, Host Directives, and Structural Directives with Signals
+    </p>
+  </header>
+
+  <app-learning-resources />
+
+  <app-auth />
+
+  <section class="flex flex-col gap-3">
+    <p
+      *appAuth="'admin'"
+      appLog
+      class="cursor-pointer rounded-lg border border-amber-400/40 bg-amber-950/40 px-4 py-3 text-sm text-amber-200"
+    >
+      Only admins should see this! (Click to trigger <code>appLog</code>)
+    </p>
+
+    <p
+      *appAuth="'user'"
+      appLog
+      class="cursor-pointer rounded-lg border border-emerald-400/40 bg-emerald-950/40 px-4 py-3 text-sm text-emerald-200"
+    >
+      Regular users should see this! (Click to trigger <code>appLog</code>)
+    </p>
+
+    <p
+      *appAuth="'guest'"
+      appLog
+      class="cursor-pointer rounded-lg border border-sky-400/40 bg-sky-950/40 px-4 py-3 text-sm text-sky-200"
+    >
+      Guest users should see this! (Click to trigger <code>appLog</code>)
+    </p>
+  </section>
+</main>

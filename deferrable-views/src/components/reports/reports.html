@@ -1,0 +1,26 @@
+<section class="rounded-xl border border-indigo-500/25 bg-indigo-950/40 p-6 shadow-lg">
+  <p class="text-xs font-semibold tracking-wider text-indigo-300 uppercase">
+    Lazy Feature Routes — loadChildren
+  </p>
+  <h2 class="mt-1 text-2xl font-bold text-indigo-100">Code-Splitting Architecture Reports</h2>
+  <p class="mt-2 text-sm text-indigo-200/80">
+    Loaded dynamically through <code class="rounded-md bg-indigo-900/70 px-1.5 py-0.5">loadChildren</code>
+    in <code class="rounded-md bg-indigo-900/70 px-1.5 py-0.5">reports.routes.ts</code>.
+  </p>
+
+  <ul class="mt-6 flex flex-col gap-3">
+    @for (summary of summaries; track summary.id) {
+      <li
+        class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-indigo-500/20 bg-indigo-900/30 p-4"
+      >
+        <div>
+          <h3 class="font-semibold text-indigo-100">{{ summary.title }}</h3>
+          <p class="text-xs text-indigo-300/80">{{ summary.chunkName }}</p>
+        </div>
+        <span class="rounded-full bg-indigo-500/20 px-3 py-1 text-xs font-medium text-indigo-200">
+          {{ summary.status }}
+        </span>
+      </li>
+    }
+  </ul>
+</section>

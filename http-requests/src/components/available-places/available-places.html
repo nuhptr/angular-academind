@@ -1,0 +1,28 @@
+<section class="rounded-2xl border border-purple-500/25 bg-purple-950/30 p-6">
+  <div class="mb-4 flex items-center justify-between">
+    <div>
+      <h2 class="text-xl font-bold text-white">Available Places</h2>
+      <p class="text-xs text-purple-300/80">
+        Klik destinasi untuk menambah ke daftar favorit via <code>PUT /api/user-places</code>.
+      </p>
+    </div>
+  </div>
+
+  @if (isFetching() && !errorMessage()) {
+    <p class="py-6 text-center text-sm text-purple-300">Memuat destinasi...</p>
+  } @else if (errorMessage()) {
+    <p class="rounded-lg border border-rose-500/40 bg-rose-950/40 p-4 text-sm text-rose-200">
+      {{ errorMessage() }}
+    </p>
+  } @else if (places().length > 0) {
+    <app-places-list
+      [places]="places()"
+      actionLabel="+ Tambah ke Favorit"
+      (selectPlace)="onSelectPlace($event)"
+    />
+  } @else {
+    <p class="py-6 text-center text-sm text-purple-300/70">
+      Tidak ada destinasi tersedia.
+    </p>
+  }
+</section>

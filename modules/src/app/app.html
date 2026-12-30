@@ -1,0 +1,27 @@
+<app-header />
+
+<main class="mx-auto grid max-w-5xl grid-cols-1 gap-8 px-4 pb-12 md:grid-cols-[16rem_1fr]">
+  <ul class="flex flex-col gap-2">
+    @for (user of users; track user.id) {
+      <li>
+        <app-user
+          [user]="user"
+          [selected]="user.id === selectedUserId()"
+          (select)="onSelectUser($event)"
+        />
+      </li>
+    }
+  </ul>
+
+  <div>
+    @if (selectedUser(); as currentUser) {
+      <app-tasks [userId]="currentUser.id" [name]="currentUser.name" />
+    } @else {
+      <p
+        class="rounded-xl border border-dashed border-purple-800/60 bg-purple-950/30 p-8 text-center text-sm text-purple-300"
+      >
+        Select a user to see their tasks!
+      </p>
+    }
+  </div>
+</main>

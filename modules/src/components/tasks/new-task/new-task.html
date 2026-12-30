@@ -1,0 +1,55 @@
+<div
+  class="fixed inset-0 z-40 bg-black/75 backdrop-blur-xs"
+  (click)="onCancel()"
+></div>
+<dialog
+  open
+  class="fixed top-24 left-1/2 z-50 w-full max-w-md -translate-x-1/2 rounded-xl border border-purple-700/60 bg-purple-950 p-6 text-purple-100 shadow-2xl"
+>
+  <h2 class="mb-4 text-lg font-bold text-purple-100">Add Task</h2>
+  <form (ngSubmit)="onSubmit()" class="flex flex-col gap-4">
+    <label class="flex flex-col gap-1 text-xs font-medium text-purple-200">
+      Title
+      <input
+        type="text"
+        name="title"
+        [(ngModel)]="enteredTitle"
+        required
+        class="rounded-md border border-purple-700 bg-purple-900/50 px-3 py-2 text-sm text-white outline-none focus:border-purple-400"
+      />
+    </label>
+    <label class="flex flex-col gap-1 text-xs font-medium text-purple-200">
+      Summary
+      <textarea
+        rows="3"
+        name="summary"
+        [(ngModel)]="enteredSummary"
+        class="rounded-md border border-purple-700 bg-purple-900/50 px-3 py-2 text-sm text-white outline-none focus:border-purple-400"
+      ></textarea>
+    </label>
+    <label class="flex flex-col gap-1 text-xs font-medium text-purple-200">
+      Due Date
+      <input
+        type="date"
+        name="dueDate"
+        [(ngModel)]="enteredDate"
+        class="rounded-md border border-purple-700 bg-purple-900/50 px-3 py-2 text-sm text-white outline-none focus:border-purple-400"
+      />
+    </label>
+    <div class="mt-2 flex justify-end gap-3">
+      <button
+        type="button"
+        (click)="onCancel()"
+        class="cursor-pointer rounded-md px-4 py-2 text-sm text-purple-300 transition hover:text-white"
+      >
+        Cancel
+      </button>
+      <button
+        type="submit"
+        class="cursor-pointer rounded-md bg-purple-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-purple-500"
+      >
+        Create
+      </button>
+    </div>
+  </form>
+</dialog>

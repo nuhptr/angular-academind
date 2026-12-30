@@ -1,0 +1,66 @@
+<section class="rounded-xl border border-purple-500/20 bg-purple-950/40 p-6 shadow-lg">
+  <div class="mb-4 flex items-center justify-between gap-4">
+    <div>
+      <h2 class="text-lg font-semibold text-purple-100">Authenticate to Access Content</h2>
+      <p class="mt-1 text-xs text-purple-300/80">
+        Try <code class="text-purple-200">admin&#64;example.com / admin</code> or
+        <code class="text-purple-200">user&#64;example.com / user</code>
+      </p>
+    </div>
+
+    <span
+      class="rounded-full border border-purple-400/30 bg-purple-900/60 px-3 py-1 text-xs font-medium uppercase tracking-wide text-purple-200"
+    >
+      Role: {{ activePermission() }}
+    </span>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" class="grid gap-4 sm:grid-cols-2">
+    <div class="flex flex-col gap-1.5">
+      <label for="email" class="text-xs font-medium uppercase tracking-wide text-purple-300">
+        Email
+      </label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        [(ngModel)]="email"
+        placeholder="admin@example.com"
+        class="rounded-md border border-purple-500/30 bg-purple-950/70 px-3 py-2 text-sm text-purple-100 outline-none focus:border-purple-400"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label for="password" class="text-xs font-medium uppercase tracking-wide text-purple-300">
+        Password
+      </label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        [(ngModel)]="password"
+        placeholder="admin"
+        class="rounded-md border border-purple-500/30 bg-purple-950/70 px-3 py-2 text-sm text-purple-100 outline-none focus:border-purple-400"
+      />
+    </div>
+
+    <div class="flex items-center gap-3 sm:col-span-2">
+      <button
+        type="submit"
+        class="rounded-md bg-purple-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-purple-400"
+      >
+        Login
+      </button>
+
+      @if (activePermission() !== 'guest') {
+        <button
+          type="button"
+          (click)="onLogout()"
+          class="rounded-md border border-purple-400/30 px-4 py-2 text-sm font-medium text-purple-200 transition hover:bg-purple-900/60"
+        >
+          Logout
+        </button>
+      }
+    </div>
+  </form>
+</section>

@@ -1,0 +1,40 @@
+<section class="mx-auto mt-8 max-w-4xl px-4 pb-12">
+  @if (results(); as annualResults) {
+    @if (annualResults.length > 0) {
+      <div class="overflow-x-auto rounded-xl border border-emerald-500/20 bg-slate-950/70 shadow-lg">
+        <table class="w-full border-collapse text-right text-sm">
+          <thead>
+            <tr class="border-b border-emerald-500/20 text-xs uppercase tracking-wider text-emerald-300">
+              <th class="px-4 py-3 text-left">Year</th>
+              <th class="px-4 py-3">Investment Value</th>
+              <th class="px-4 py-3">Interest (Year)</th>
+              <th class="px-4 py-3">Total Interest</th>
+              <th class="px-4 py-3">Invested Capital</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-emerald-500/10 text-emerald-50/90">
+            @for (row of annualResults; track row.year) {
+              <tr class="transition hover:bg-emerald-950/40">
+                <td class="px-4 py-3 text-left font-semibold text-emerald-300">
+                  {{ row.year }}
+                </td>
+                <td class="px-4 py-3">{{ row.valueEndOfYear | currency }}</td>
+                <td class="px-4 py-3">{{ row.interest | currency }}</td>
+                <td class="px-4 py-3">{{ row.totalInterest | currency }}</td>
+                <td class="px-4 py-3">{{ row.totalAmountInvested | currency }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="text-center text-sm text-emerald-200/75">
+        Duration must be at least 1 year to generate a projection.
+      </p>
+    }
+  } @else {
+    <p class="text-center text-sm text-emerald-200/75">
+      Please enter some values and press "Calculate".
+    </p>
+  }
+</section>

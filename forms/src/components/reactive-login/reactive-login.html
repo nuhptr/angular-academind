@@ -1,0 +1,74 @@
+<form
+  [formGroup]="loginForm"
+  (ngSubmit)="onSubmit()"
+  class="space-y-5 rounded-xl border border-purple-500/25 bg-purple-950/40 p-6 shadow-lg"
+>
+  <div>
+    <h2 class="text-xl font-semibold text-purple-100">Reactive Login</h2>
+    <p class="text-sm text-purple-300/80">
+      Try <code class="text-amber-300">test@example.com</code> to trigger the async
+      <code class="text-amber-300">emailIsUnique</code> validator, and include
+      <code class="text-amber-300">?</code> in the password.
+    </p>
+  </div>
+
+  <div class="space-y-1.5">
+    <label for="reactive-email" class="block text-sm font-medium text-purple-200">Email</label>
+    <input
+      id="reactive-email"
+      type="email"
+      formControlName="email"
+      placeholder="developer@angular.dev"
+      class="w-full rounded-md border border-purple-500/35 bg-slate-950/70 px-3.5 py-2 text-sm text-white outline-none focus:border-amber-400"
+    />
+    @if (emailIsInvalid) {
+      <p class="text-xs text-rose-400">
+        @if (emailIsNotUnique) {
+          This email address is already reserved (async validator).
+        } @else {
+          Please enter a valid email address.
+        }
+      </p>
+    }
+  </div>
+
+  <div class="space-y-1.5">
+    <label for="reactive-password" class="block text-sm font-medium text-purple-200">
+      Password
+    </label>
+    <input
+      id="reactive-password"
+      type="password"
+      formControlName="password"
+      placeholder="At least 6 chars including ?"
+      class="w-full rounded-md border border-purple-500/35 bg-slate-950/70 px-3.5 py-2 text-sm text-white outline-none focus:border-amber-400"
+    />
+    @if (passwordIsInvalid) {
+      <p class="text-xs text-rose-400">
+        @if (passwordMissingQuestionMark) {
+          Password must include a question mark (?) character.
+        } @else {
+          Password must be at least 6 characters long.
+        }
+      </p>
+    }
+  </div>
+
+  <div class="flex items-center justify-between pt-2">
+    <span class="text-xs text-purple-300/75">
+      Form status: <strong class="text-amber-300">{{ loginForm.status }}</strong>
+    </span>
+    <button
+      type="submit"
+      class="rounded-md bg-linear-to-r from-amber-500 to-orange-500 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:brightness-110"
+    >
+      Sign In
+    </button>
+  </div>
+
+  @if (submittedEmail()) {
+    <div class="rounded-md border border-emerald-500/40 bg-emerald-950/40 p-3 text-sm text-emerald-200">
+      Authenticated reactive login for <strong>{{ submittedEmail() }}</strong>.
+    </div>
+  }
+</form>

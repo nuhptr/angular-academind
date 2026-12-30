@@ -1,0 +1,43 @@
+<div class="mx-auto flex min-h-screen max-w-4xl flex-col gap-6 px-4 py-8">
+  <header
+    class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-purple-500/20 bg-linear-to-r from-purple-950/90 to-indigo-950/90 px-6 py-4 shadow-lg"
+  >
+    <div>
+      <h1 class="text-lg font-bold tracking-tight text-purple-100">
+        Code Splitting &amp; &#64;defer
+      </h1>
+      <p class="text-xs text-purple-300/80">
+        Route Lazy Loading (loadComponent / loadChildren) &amp; Deferrable Views
+      </p>
+    </div>
+
+    <nav class="flex flex-wrap items-center gap-2">
+      <a
+        routerLink="/"
+        routerLinkActive="bg-purple-600 text-white"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="rounded-md px-3 py-1.5 text-xs font-medium text-purple-200 transition hover:bg-purple-500/20"
+      >
+        Home (&#64;defer)
+      </a>
+      <a
+        routerLink="/analytics"
+        routerLinkActive="bg-purple-600 text-white"
+        class="rounded-md px-3 py-1.5 text-xs font-medium text-purple-200 transition hover:bg-purple-500/20"
+      >
+        Analytics (loadComponent)
+      </a>
+      <a
+        routerLink="/reports"
+        routerLinkActive="bg-purple-600 text-white"
+        class="rounded-md px-3 py-1.5 text-xs font-medium text-purple-200 transition hover:bg-purple-500/20"
+      >
+        Reports (loadChildren)
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+</div>
