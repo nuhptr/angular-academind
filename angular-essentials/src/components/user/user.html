@@ -1,18 +1,20 @@
-<div class="rounded-[6px] shadow-[0_1px_6px_rgba(0,0,0,0.1)] overflow-hidden">
+<app-card>
   <button
-    class="flex items-center gap-2 px-2 py-1.5 bg-[#433352] text-[#c3b3d1] border-none cursor-pointer w-full min-w-[160px] text-left hover:bg-[#9965dd] hover:text-[#150722] active:bg-[#9965dd] active:text-[#150722]"
+    type="button"
+    class="flex items-center gap-2 px-2 py-1.5 border-none cursor-pointer w-full min-w-40 text-left transition-colors hover:bg-[#9965dd] hover:text-[#150722]"
+    [class.bg-[#9965dd]]="selected()"
+    [class.text-[#150722]]="selected()"
+    [class.bg-[#433352]]="!selected()"
+    [class.text-[#c3b3d1]]="!selected()"
     (click)="onSelectUser()"
   >
-    <!--TODO: YOU CAN BINDING DATA USING 2 WAY
-    FIRST: USING STRING INTERPOLAR {{ }}
-    SECOND: USING ATTRIBUTE BINDING [] -->
     <img
-      class="w-[32px] object-contain rounded-[50%] shadow-[0_1px_8px_rgba(0,0,0,0.3)]"
+      class="size-8 object-contain rounded-full shadow-[0_1px_8px_rgba(0,0,0,0.3)]"
       [src]="imagePath()"
-      [alt]="selectedUsers().name"
+      [alt]="user().name"
     />
     <span class="text-sm font-normal">
-      {{ selectedUsers().name }}
+      {{ user().name }}
     </span>
   </button>
-</div>
+</app-card>

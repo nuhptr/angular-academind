@@ -1,4 +1,9 @@
-export const DUMMY_USERS = [
+import { User } from '../models/user';
+
+/**
+ * Default seed users displayed in the sidebar user selector.
+ */
+export const DUMMY_USERS: readonly User[] = [
   {
     id: 'u1',
     name: 'Jasmine Washington',

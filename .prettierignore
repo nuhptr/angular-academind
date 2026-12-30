@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.angular/
+coverage/
+*.lock
+lesson-from-01-angular-essentials/

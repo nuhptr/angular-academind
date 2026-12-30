@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
-import { NgOptimizedImage } from '@angular/common';
 
+/**
+ * Renders the top application banner with the Easy Task logo and tagline.
+ */
 @Component({
-  selector: 'app-header-component',
+  selector: 'app-header',
   templateUrl: './header.html',
   imports: [],
 })

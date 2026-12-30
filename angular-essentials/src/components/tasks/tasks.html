@@ -1,1 +1,33 @@
-<p>tasks works!</p>
+@if (isAddingTask()) {
+  <app-new-task [userId]="userId()" (close)="onCloseAddTask()" />
+}
+
+<section
+  id="tasks"
+  class="p-4 rounded-lg max-h-[60vh] overflow-auto bg-[#3a2c54]"
+>
+  <header class="flex justify-between items-start mb-6 gap-4">
+    <h2 class="m-0 text-base font-bold w-3/5 text-balance md:text-xl">
+      {{ name() }}'s Tasks
+    </h2>
+    <menu class="m-0 p-0">
+      <button
+        type="button"
+        class="cursor-pointer bg-[#9965dd] text-[#150722] rounded border-none px-4 py-1.5 text-sm transition-colors hover:bg-[#a565dd]"
+        (click)="onStartAddTask()"
+      >
+        Add Task
+      </button>
+    </menu>
+  </header>
+
+  <ul class="list-none my-4 p-0 flex flex-col gap-4">
+    @for (task of selectedUserTasks(); track task.id) {
+      <li>
+        <app-task [task]="task" />
+      </li>
+    } @empty {
+      <li class="text-sm text-[#c3b3d1]">No tasks assigned yet. Add one to get started!</li>
+    }
+  </ul>
+</section>
