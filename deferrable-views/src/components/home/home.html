@@ -1,0 +1,72 @@
+<div class="flex flex-col gap-8">
+  <section class="rounded-xl border border-purple-500/20 bg-purple-950/40 p-6">
+    <h2 class="text-xl font-bold text-purple-100">1. Interaction-Triggered &#64;defer</h2>
+    <p class="mt-1 text-sm text-purple-200/80">
+      Click the trigger button below to lazily download and mount
+      <code class="rounded-md bg-purple-900/70 px-1.5 py-0.5">InteractiveWidgetComponent</code>.
+    </p>
+
+    <div class="mt-4">
+      <button
+        #loadTrigger
+        type="button"
+        class="rounded-md bg-cyan-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-cyan-500"
+      >
+        Load Interactive Widget
+      </button>
+    </div>
+
+    <div class="mt-4">
+      @defer (on interaction(loadTrigger)) {
+        <app-interactive-widget />
+      } @placeholder {
+        <div
+          class="rounded-lg border border-dashed border-cyan-500/30 bg-cyan-950/20 p-4 text-sm text-cyan-200/80"
+        >
+          Widget chunk is not loaded yet. Click <strong>Load Interactive Widget</strong> above.
+        </div>
+      } @loading (minimum 200ms) {
+        <div class="rounded-lg bg-cyan-950/40 p-4 text-sm text-cyan-200">
+          Downloading interactive widget chunk...
+        </div>
+      } @error {
+        <div class="rounded-lg border border-rose-500/40 bg-rose-950/30 p-4 text-sm text-rose-200">
+          Failed to load the interactive widget chunk.
+        </div>
+      }
+    </div>
+  </section>
+
+  <section
+    class="rounded-xl border border-purple-500/20 bg-purple-950/20 p-6 text-sm text-purple-300/80"
+  >
+    <h2 class="text-xl font-bold text-purple-100">2. Viewport-Triggered &#64;defer + Prefetch</h2>
+    <p class="mt-2">
+      Scroll down to bring the promotional offer into the viewport. Its chunk is prefetched on
+      browser idle time (<code class="rounded-md bg-purple-900/70 px-1.5 py-0.5"
+        >prefetch on idle</code
+      >) and mounted on viewport entry.
+    </p>
+    <div class="h-80"></div>
+  </section>
+
+  <section>
+    @defer (on viewport; prefetch on idle) {
+      <app-heavy-offer />
+    } @placeholder {
+      <div
+        class="rounded-xl border border-dashed border-amber-500/30 bg-amber-950/20 p-8 text-center text-sm text-amber-200/80"
+      >
+        Scroll here to mount HeavyOfferComponent...
+      </div>
+    } @loading (minimum 300ms) {
+      <div class="rounded-xl bg-amber-950/30 p-8 text-center text-sm text-amber-200">
+        Loading deferred offer view...
+      </div>
+    } @error {
+      <div class="rounded-xl border border-rose-500/40 bg-rose-950/30 p-8 text-center text-sm text-rose-200">
+        Could not load HeavyOfferComponent. Please try refreshing.
+      </div>
+    }
+  </section>
+</div>

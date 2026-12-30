@@ -1,0 +1,87 @@
+<form
+  [formGroup]="signupForm"
+  (ngSubmit)="onSubmit()"
+  class="space-y-5 rounded-xl border border-purple-500/25 bg-purple-950/40 p-6 shadow-lg"
+>
+  <div>
+    <h2 class="text-xl font-semibold text-purple-100">Reactive Signup</h2>
+    <p class="text-sm text-purple-300/80">
+      Nested <code class="text-amber-300">FormGroup</code> with
+      <code class="text-amber-300">equalValues</code>, <code class="text-amber-300">FormArray</code>
+      checkboxes, role select, and reset/submit actions.
+    </p>
+  </div>
+
+  <div class="space-y-1.5">
+    <label for="signup-email" class="block text-sm font-medium text-purple-200">Email</label>
+    <input
+      id="signup-email"
+      type="email"
+      formControlName="email"
+      placeholder="new-member@angular.dev"
+      class="w-full rounded-md border border-purple-500/35 bg-slate-950/70 px-3.5 py-2 text-sm text-white outline-none focus:border-amber-400"
+    />
+  </div>
+
+  <div formGroupName="passwords" class="grid gap-4 sm:grid-cols-2">
+    <div class="space-y-1.5">
+      <label for="signup-password" class="block text-sm font-medium text-purple-200">Password</label>
+      <input id="signup-password" type="password" formControlName="password" placeholder="Min 6 characters" class="w-full rounded-md border border-purple-500/35 bg-slate-950/70 px-3.5 py-2 text-sm text-white outline-none focus:border-amber-400" />
+    </div>
+    <div class="space-y-1.5">
+      <label for="signup-confirm" class="block text-sm font-medium text-purple-200">Confirm Password</label>
+      <input id="signup-confirm" type="password" formControlName="confirmPassword" placeholder="Repeat password" class="w-full rounded-md border border-purple-500/35 bg-slate-950/70 px-3.5 py-2 text-sm text-white outline-none focus:border-amber-400" />
+    </div>
+    @if (passwordsDoNotMatch) {
+      <p class="text-xs text-rose-400 sm:col-span-2">Passwords do not match.</p>
+    }
+  </div>
+
+  <div class="space-y-1.5">
+    <label for="signup-role" class="block text-sm font-medium text-purple-200">Role</label>
+    <select id="signup-role" formControlName="role" class="w-full rounded-md border border-purple-500/35 bg-slate-950/70 px-3.5 py-2 text-sm text-white outline-none focus:border-amber-400">
+      @for (roleOption of roleOptions; track roleOption.value) {
+        <option [value]="roleOption.value">{{ roleOption.label }}</option>
+      }
+    </select>
+  </div>
+
+  <fieldset formArrayName="source" class="space-y-2 rounded-md border border-purple-500/20 p-3.5">
+    <legend class="px-1 text-xs font-medium text-purple-300">How did you find us?</legend>
+    <div class="flex flex-wrap gap-4">
+      @for (sourceOption of sourceOptions; track sourceOption.id; let optionIndex = $index) {
+        <label class="flex items-center gap-2 text-sm text-purple-100">
+          <input type="checkbox" [formControlName]="optionIndex" class="accent-amber-400" />
+          {{ sourceOption.label }}
+        </label>
+      }
+    </div>
+  </fieldset>
+
+  <label class="flex items-center gap-2 text-sm text-purple-200">
+    <input type="checkbox" formControlName="agree" class="accent-amber-400" />
+    I agree to the terms and conditions
+  </label>
+
+  <div class="flex items-center justify-end gap-3 pt-2">
+    <button
+      type="button"
+      (click)="onReset()"
+      class="rounded-md border border-purple-400/40 px-4 py-2 text-sm text-purple-200 transition hover:bg-purple-800/40"
+    >
+      Reset
+    </button>
+    <button
+      type="submit"
+      class="rounded-md bg-linear-to-r from-amber-500 to-orange-500 px-5 py-2 text-sm font-semibold text-slate-950 transition hover:brightness-110"
+    >
+      Create Account
+    </button>
+  </div>
+
+  @if (submissionSummary()) {
+    <div class="rounded-md border border-emerald-500/40 bg-emerald-950/40 p-3 text-sm text-emerald-200">
+      {{ submissionSummary() }}
+    </div>
+  }
+</form>

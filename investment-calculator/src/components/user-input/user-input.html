@@ -1,0 +1,62 @@
+<form
+  (ngSubmit)="onSubmit()"
+  class="mx-auto max-w-2xl rounded-xl border border-emerald-500/25 bg-linear-to-b from-emerald-950/70 to-slate-950/80 p-6 shadow-xl"
+>
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <label class="flex flex-col gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-200">
+      Initial Investment ($)
+      <input
+        id="initial-investment"
+        name="initial-investment"
+        type="number"
+        min="0"
+        [(ngModel)]="enteredInitialInvestment"
+        class="rounded-md border border-emerald-700/60 bg-slate-950/60 px-3 py-2 text-sm text-white outline-none focus:border-emerald-400"
+      />
+    </label>
+
+    <label class="flex flex-col gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-200">
+      Annual Investment ($)
+      <input
+        id="annual-investment"
+        name="annual-investment"
+        type="number"
+        min="0"
+        [(ngModel)]="enteredAnnualInvestment"
+        class="rounded-md border border-emerald-700/60 bg-slate-950/60 px-3 py-2 text-sm text-white outline-none focus:border-emerald-400"
+      />
+    </label>
+
+    <label class="flex flex-col gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-200">
+      Expected Return (%)
+      <input
+        id="expected-return"
+        name="expected-return"
+        type="number"
+        min="0"
+        step="0.1"
+        [(ngModel)]="enteredExpectedReturn"
+        class="rounded-md border border-emerald-700/60 bg-slate-950/60 px-3 py-2 text-sm text-white outline-none focus:border-emerald-400"
+      />
+    </label>
+
+    <label class="flex flex-col gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-200">
+      Duration (Years)
+      <input
+        id="duration"
+        name="duration"
+        type="number"
+        min="1"
+        [(ngModel)]="enteredDuration"
+        class="rounded-md border border-emerald-700/60 bg-slate-950/60 px-3 py-2 text-sm text-white outline-none focus:border-emerald-400"
+      />
+    </label>
+  </div>
+
+  <button
+    type="submit"
+    class="mt-6 w-full cursor-pointer rounded-md bg-emerald-500 py-2.5 text-sm font-bold tracking-wide text-slate-950 uppercase transition hover:bg-emerald-400"
+  >
+    Calculate
+  </button>
+</form>

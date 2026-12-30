@@ -1,0 +1,31 @@
+<form
+  #ticketForm
+  (submit)="handleSubmit(inputControl.value, $event)"
+  class="space-y-4 rounded-lg border border-violet-500/20 bg-slate-950/50 p-4"
+>
+  <div class="space-y-1.5">
+    <label
+      class="block text-xs font-semibold tracking-wide text-violet-200 uppercase"
+    >
+      Title
+    </label>
+    <app-rect-input
+      [(value)]="enteredTitle"
+      placeholder="e.g. Database replica lag"
+    />
+  </div>
+
+  <app-control label="Request">
+    <textarea
+      #inputControl
+      name="request"
+      rows="3"
+      placeholder="Describe the incident or infrastructure request..."
+      class="w-full rounded-md border border-violet-500/30 bg-slate-950/70 px-3 py-2 text-sm text-violet-50 placeholder:text-violet-300/40 focus:border-violet-400 focus:outline-none"
+    ></textarea>
+  </app-control>
+
+  <div class="flex justify-end">
+    <button appButton type="submit">Submit Ticket</button>
+  </div>
+</form>

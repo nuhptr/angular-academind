@@ -1,0 +1,41 @@
+<div class="space-y-4">
+  <div
+    class="rounded-lg border p-4 transition-colors"
+    [class.border-emerald-500/40]="currentStatus() === 'online'"
+    [class.bg-emerald-500/10]="currentStatus() === 'online'"
+    [class.border-rose-500/40]="currentStatus() === 'offline'"
+    [class.bg-rose-500/10]="currentStatus() === 'offline'"
+    [class.border-amber-500/40]="currentStatus() === 'unknown'"
+    [class.bg-amber-500/10]="currentStatus() === 'unknown'"
+  >
+    @if (currentStatus() === 'online') {
+      <p class="font-semibold text-emerald-300">Servers are online</p>
+      <p class="mt-1 text-xs text-emerald-200/80">
+        All systems are operational and responding normally.
+      </p>
+    } @else if (currentStatus() === 'offline') {
+      <p class="font-semibold text-rose-300">Servers are offline</p>
+      <p class="mt-1 text-xs text-rose-200/80">
+        Functionality is currently unavailable. Investigating incident.
+      </p>
+    } @else {
+      <p class="font-semibold text-amber-300">Server status is unknown</p>
+      <p class="mt-1 text-xs text-amber-200/80">
+        Telemetry signal could not be fetched from the monitoring node.
+      </p>
+    }
+  </div>
+
+  <div class="flex items-center justify-between text-xs text-violet-300/75">
+    <span>Mounted at: {{ initializedAt() }}</span>
+    <span>Cycles: {{ transitionCount() }}</span>
+  </div>
+
+  <button
+    type="button"
+    (click)="cycleStatus()"
+    class="w-full cursor-pointer rounded-md border border-violet-500/30 bg-violet-500/10 px-3 py-1.5 text-xs font-medium text-violet-200 transition hover:bg-violet-500/20"
+  >
+    Cycle Status Manually
+  </button>
+</div>

@@ -1,0 +1,19 @@
+<app-header />
+
+<main class="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+  <section id="status" class="grid gap-6 md:grid-cols-2">
+    <app-dashboard-item [image]="statusImage" title="Server Status">
+      <app-server-status />
+    </app-dashboard-item>
+
+    <app-dashboard-item [image]="trafficImage" title="Traffic">
+      <app-traffic />
+    </app-dashboard-item>
+  </section>
+
+  <section id="tickets">
+    <app-dashboard-item [image]="ticketsImage" title="Support Tickets">
+      <app-tickets />
+    </app-dashboard-item>
+  </section>
+</main>

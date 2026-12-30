@@ -1,0 +1,20 @@
+<article
+  class="flex h-full flex-col rounded-xl border border-violet-500/20 bg-slate-900/75 p-5 shadow-lg shadow-black/30 backdrop-blur-xs"
+>
+  <header class="mb-4 flex items-center gap-3 border-b border-violet-500/15 pb-3">
+    <span
+      role="img"
+      [attr.aria-label]="image().alt"
+      class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-violet-500/15 text-base font-semibold text-violet-200"
+    >
+      {{ image().symbol }}
+    </span>
+    <h2 class="text-sm font-semibold tracking-wide text-violet-100 uppercase">
+      {{ title() }}
+    </h2>
+  </header>
+
+  <div class="flex-1">
+    <ng-content />
+  </div>
+</article>

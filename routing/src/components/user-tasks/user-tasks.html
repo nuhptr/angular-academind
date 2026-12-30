@@ -1,0 +1,25 @@
+<section class="rounded-xl border border-purple-500/20 bg-purple-950/40 p-6 shadow-lg">
+  <header class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-purple-500/20 pb-4">
+    <div>
+      <p class="text-xs font-medium text-purple-300/80">Route Param: {{ userId() }}</p>
+      <h2 class="text-2xl font-bold text-purple-100">{{ userName() }}'s Tasks</h2>
+    </div>
+
+    <nav class="flex items-center gap-2">
+      <a
+        routerLink="tasks"
+        class="rounded-md border border-purple-400/30 px-3 py-1.5 text-sm font-medium text-purple-200 transition hover:bg-purple-500/20"
+      >
+        View Tasks
+      </a>
+      <a
+        routerLink="tasks/new"
+        class="rounded-md bg-purple-600 px-3 py-1.5 text-sm font-medium text-white transition hover:bg-purple-500"
+      >
+        Add Task
+      </a>
+    </nav>
+  </header>
+
+  <router-outlet />
+</section>

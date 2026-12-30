@@ -1,0 +1,43 @@
+<section class="rounded-xl border border-purple-500/30 bg-purple-950/40 p-6 shadow-lg">
+  <h2 class="mb-4 text-lg font-semibold text-purple-100">Add New Task</h2>
+
+  <form (ngSubmit)="onAddTask()" class="space-y-4">
+    <div>
+      <label for="task-title" class="mb-1 block text-xs font-semibold uppercase tracking-wide text-purple-300">
+        Title
+      </label>
+      <input
+        id="task-title"
+        name="title"
+        type="text"
+        required
+        [(ngModel)]="enteredTitle"
+        placeholder="e.g. Configure custom InjectionToken"
+        class="w-full rounded-md border border-purple-400/30 bg-purple-950/80 px-3 py-2 text-sm text-purple-50 placeholder-purple-400/60 focus:border-amber-400 focus:outline-none"
+      />
+    </div>
+
+    <div>
+      <label for="task-description" class="mb-1 block text-xs font-semibold uppercase tracking-wide text-purple-300">
+        Description
+      </label>
+      <textarea
+        id="task-description"
+        name="description"
+        rows="3"
+        [(ngModel)]="enteredDescription"
+        placeholder="Describe what needs to be done..."
+        class="w-full rounded-md border border-purple-400/30 bg-purple-950/80 px-3 py-2 text-sm text-purple-50 placeholder-purple-400/60 focus:border-amber-400 focus:outline-none"
+      ></textarea>
+    </div>
+
+    <div class="flex justify-end">
+      <button
+        type="submit"
+        class="cursor-pointer rounded-md bg-linear-to-r from-amber-400 to-orange-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:brightness-110"
+      >
+        Add Task
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,80 @@
+<main class="mx-auto flex min-h-screen max-w-4xl flex-col gap-6 px-6 py-10">
+  <header class="text-center">
+    <h1 class="bg-linear-to-r from-purple-200 to-fuchsia-300 bg-clip-text text-3xl font-bold text-transparent">
+      Temperature &amp; Sort Pipes
+    </h1>
+    <p class="mt-2 text-sm text-purple-300/80">
+      Updated: {{ currentDate | date: 'medium' }}
+    </p>
+  </header>
+
+  <section class="rounded-xl border border-purple-500/20 bg-purple-950/40 p-6 shadow-lg">
+    <h2 class="text-lg font-semibold text-purple-100">Current Temperatures</h2>
+    <p class="mt-1 text-xs text-purple-300/80">
+      Formatted and converted via <code class="text-purple-200">TemperaturePipe</code>
+      (<code class="text-purple-200">temp: 'cel' : 'fah'</code>).
+    </p>
+
+    <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+      @for (reading of currentTemperatures; track reading.city) {
+        <li
+          class="flex items-center justify-between rounded-lg border border-purple-500/20 bg-purple-900/30 px-4 py-3"
+        >
+          <span class="font-medium text-purple-100">{{ reading.city }}</span>
+          <div class="text-right text-sm">
+            <span class="font-semibold text-fuchsia-300">
+              {{ reading.celsiusValue | temp: 'cel' : 'fah' }}
+            </span>
+            <span class="ml-2 text-xs text-purple-300/80">
+              ({{ reading.celsiusValue | temp: 'cel' }})
+            </span>
+          </div>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="rounded-xl border border-purple-500/20 bg-purple-950/40 p-6 shadow-lg">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="text-lg font-semibold text-purple-100">Historic Temperatures</h2>
+        <p class="mt-1 text-xs text-purple-300/80">
+          Sorted with pure <code class="text-purple-200">SortPipe</code>. Click any item to
+          reset it to 18 °C using an immutable array update.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          (click)="onToggleSortDirection()"
+          class="rounded-md border border-purple-400/30 bg-purple-900/50 px-3 py-1.5 text-xs font-medium text-purple-200 transition hover:bg-purple-800/60"
+        >
+          Order: {{ sortDirection() }}
+        </button>
+
+        <button
+          type="button"
+          (click)="onResetAllTemperatures()"
+          class="rounded-md bg-purple-500 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-purple-400"
+        >
+          Reset All
+        </button>
+      </div>
+    </div>
+
+    <ul class="mt-4 flex flex-wrap gap-2">
+      @for (temperature of historicTemperatures() | sort: sortDirection(); track $index) {
+        <li>
+          <button
+            type="button"
+            (click)="onResetTemperature($index)"
+            class="cursor-pointer rounded-md border border-purple-500/30 bg-purple-900/40 px-3 py-1.5 text-sm font-medium text-purple-100 transition hover:border-fuchsia-400 hover:bg-purple-800/60"
+          >
+            {{ temperature | temp: 'cel' }}
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+</main>

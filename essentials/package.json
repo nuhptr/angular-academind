@@ -1,0 +1,11 @@
+{
+  "name": "essentials",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "test": "ng test"
+  }
+}

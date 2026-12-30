@@ -1,0 +1,27 @@
+<form (ngSubmit)="onSubmit()" class="space-y-3">
+  <div class="flex items-center justify-between">
+    <label for="message-input" class="text-xs font-semibold uppercase tracking-wide text-purple-300">
+      New Message
+    </label>
+    <span class="font-mono text-xs text-purple-300/70">{{ debugOutput }}</span>
+  </div>
+
+  <div class="flex gap-2">
+    <input
+      id="message-input"
+      name="message"
+      type="text"
+      required
+      [(ngModel)]="enteredText"
+      placeholder="Write a message to trigger Signal + BehaviorSubject..."
+      class="flex-1 rounded-md border border-purple-400/30 bg-purple-950/80 px-3 py-2 text-sm text-purple-50 placeholder-purple-400/60 focus:border-amber-400 focus:outline-none"
+    />
+
+    <button
+      type="submit"
+      class="cursor-pointer rounded-md bg-linear-to-r from-amber-400 to-orange-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:brightness-110"
+    >
+      Save
+    </button>
+  </div>
+</form>
