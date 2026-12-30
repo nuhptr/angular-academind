@@ -3,4 +3,5 @@ dist/
 .angular/
 coverage/
 *.lock
+*.md
 lesson-from-01-angular-essentials/
