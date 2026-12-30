@@ -8,7 +8,7 @@ Urutan membaca file di `src/` mengikuti alur topik di Bagian 2 course Udemy.
 | 2 | **Data & Model** | `models/user.ts`, `models/task.ts`, `data/dummy-users.ts`, `data/dummy-tasks.ts` | Pemisahan tipe/interface (`models/`) dan data awal (`data/`). |
 | 3 | **Signal Inputs, Outputs & Computed** | `components/user/user.ts` & `user.html` | `input.required()`, `output()`, `computed()` untuk `imagePath`, dan dynamic class `[class.*]`. |
 | 4 | **Control Flow (`@for`, `@if`, `@else`)** | `app/app.ts` & `app/app.html` | Render daftar user dengan `@for (...; track user.id)` dan conditional render `@if / @else`. |
-| 5 | **Content Projection (`ng-content`)** | `components/shared/card/card.ts` & `card.html` | Wrapper reusable `<app-card>` yang dipakai di `user.html` dan `task.html`. |
+| 5 | **Content Projection (`ng-content`)** | `components/card/card.ts` & `card.html` | Wrapper reusable `<app-card>` yang dipakai di `user.html` dan `task.html`. |
 | 6 | **Menampilkan Task & Pipes** | `components/tasks/tasks.ts`, `tasks.html`, `components/task/task.ts`, `task.html` | `@for` + `@empty`, tombol *Complete*, dan `DatePipe` (`dueDate \| date: 'fullDate'`). |
 | 7 | **Modal, Form & Two-Way Binding** | `components/new-task/new-task.ts` & `new-task.html` | `FormsModule`, `[(ngModel)]` ke signal, `(ngSubmit)`, dan emit `(close)`. |
 | 8 | **Services & Dependency Injection** | `services/tasks.ts` & `app/app.config.ts` | `@Injectable({ providedIn: 'root' })`, `inject()`, dan state reactive pakai `signal()`. |

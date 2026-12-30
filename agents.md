@@ -4,8 +4,8 @@ Repository for following *Angular - The Complete Guide* (Academind / Maximilian 
 
 ## Structure
 
-- `angular-essentials/` — Section 2 (*Angular Essentials - Components, Templates, Services & More*): Easy Task app with signal inputs/outputs, content projection (`app-card`), `DatePipe`, signal-backed two-way binding (`ngModel`), `TasksService` with `inject()` DI, and `localStorage` persistence behind `TASK_STORAGE_TOKEN`.
-- `lesson-from-01-angular-essentials/` — Visual study notes and diagrams from Section 2.
+- `essentials/` — Section 2 (*Angular Essentials - Components, Templates, Services & More*): Easy Task app with signal inputs/outputs, content projection (`app-card`), `DatePipe`, signal-backed two-way binding (`ngModel`), `TasksService` with `inject()` DI, and `localStorage` persistence behind `TASK_STORAGE_TOKEN`.
+- `lesson/essentials/` — Visual study notes and diagrams from Section 2.
 
 ## Conventions
 
@@ -18,7 +18,7 @@ Repository for following *Angular - The Complete Guide* (Academind / Maximilian 
 > Note: In this Udemy course repo, never leave `dist/` behind. Either verify with `bunx tsc --noEmit`, or if running `bun run build`, always auto-delete `dist/` right after (`bun run build && rm -rf dist`).
 
 ```bash
-cd angular-essentials
+cd essentials
 bun install
 bunx tsc --noEmit
 bun run start

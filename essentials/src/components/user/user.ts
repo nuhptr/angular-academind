@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 
-import { CardComponent } from '@/components/shared';
 import { User } from '@/models';
+import { CardComponent } from '../card/card';
 
 /**
  * Displays a selectable user button with avatar and active selection styling,

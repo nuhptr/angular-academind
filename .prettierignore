@@ -4,4 +4,4 @@ dist/
 coverage/
 *.lock
 *.md
-lesson-from-01-angular-essentials/
+lesson/

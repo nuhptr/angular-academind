@@ -1,6 +1,6 @@
 # Alur Flow Aplikasi — Bagian 2 (Easy Task)
 
-Dokumen ini menjelaskan alur kerja aplikasi `angular-essentials` secara ringkas, mulai dari aplikasi dijalankan sampai data tersimpan di `localStorage`.
+Dokumen ini menjelaskan alur kerja aplikasi `essentials` secara ringkas, mulai dari aplikasi dijalankan sampai data tersimpan di `localStorage`.
 
 ## 1. Alur Startup (Bootstrap)
 
@@ -8,7 +8,7 @@ Dokumen ini menjelaskan alur kerja aplikasi `angular-essentials` secara ringkas,
 
 1. Browser membuka `src/index.html` yang berisi tag `<app-root></app-root>`.
 2. `src/main.ts` menjalankan `bootstrapApplication(App, appConfig)`.
-3. `src/app/app.config.ts` mendaftarkan zoneless change detection, router, dan `TASK_STORAGE_TOKEN` → `LocalStorageTaskStorage`.
+3. `src/app/app.config.ts` mendaftarkan zoneless change detection dan `TASK_STORAGE_TOKEN` → `LocalStorageTaskStorage`.
 4. Angular merender root component `App` ke dalam `<app-root>`.
 
 ## 2. Alur Komponen & Data
