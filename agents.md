@@ -15,7 +15,7 @@ Repository for following *Angular - The Complete Guide* (Academind / Maximilian 
 
 ## Commands
 
-> Note: Do not run `bun run build` in this Udemy course repo so `dist/` is not generated. Use `bunx tsc --noEmit` for type-checking without build output.
+> Note: In this Udemy course repo, never leave `dist/` behind. Either verify with `bunx tsc --noEmit`, or if running `bun run build`, always auto-delete `dist/` right after (`bun run build && rm -rf dist`).
 
 ```bash
 cd angular-essentials
