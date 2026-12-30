@@ -1,6 +1,6 @@
 # Cara Baca Kode per Topik — Bagian 2 (Angular Essentials)
 
-Urutan membaca file di `angular-essentials/src/` mengikuti alur topik di Bagian 2 course Udemy.
+Urutan membaca file di `src/` mengikuti alur topik di Bagian 2 course Udemy.
 
 | # | Topik | File yang Dibaca | Fokus yang Dilihat |
 | - | - | - | - |
