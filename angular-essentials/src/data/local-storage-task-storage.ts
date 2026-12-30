@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { Task, TaskStoragePort } from '../models';
+import { Task, TaskStoragePort } from '@/models';
 
 const TASKS_STORAGE_KEY = 'tasks';
 

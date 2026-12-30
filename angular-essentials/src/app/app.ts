@@ -1,7 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 
-import { HeaderComponent, TasksComponent, UserComponent } from '../components';
-import { DUMMY_USERS } from '../data';
+import { HeaderComponent, TasksComponent, UserComponent } from '@/components';
+import { DUMMY_USERS } from '@/data';
 
 /**
  * Root shell component that coordinates user selection and renders the

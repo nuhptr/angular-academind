@@ -1,8 +1,7 @@
 import { inject, Injectable, signal } from '@angular/core';
 
-import { DUMMY_TASKS } from '../data/dummy-tasks';
-import { NewTaskData, Task } from '../models/task';
-import { TASK_STORAGE_TOKEN } from '../models/task-storage';
+import { DUMMY_TASKS } from '@/data';
+import { NewTaskData, Task, TASK_STORAGE_TOKEN } from '@/models';
 
 /**
  * Manages user task state with Angular Signals and delegates persistence

@@ -1,6 +1,6 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 
-import { TasksService } from '../../services';
+import { TasksService } from '@/services';
 import { NewTaskComponent } from '../new-task/new-task';
 import { TaskComponent } from '../task/task';
 

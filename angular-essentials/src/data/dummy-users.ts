@@ -1,4 +1,4 @@
-import { User } from '../models/user';
+import { User } from '@/models';
 
 /**
  * Default seed users displayed in the sidebar user selector.
