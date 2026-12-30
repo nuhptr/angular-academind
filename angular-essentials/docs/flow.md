@@ -4,12 +4,7 @@ Dokumen ini menjelaskan alur kerja aplikasi `angular-essentials` secara ringkas,
 
 ## 1. Alur Startup (Bootstrap)
 
-```mermaid
-flowchart LR
-  index["src/index.html (<app-root>)"] --> main["src/main.ts (bootstrapApplication)"]
-  main --> config["src/app/app.config.ts (Zoneless + Storage DI)"]
-  config --> app["src/app/app.ts (App Component)"]
-```
+![Alur Startup](./startup-flow.png)
 
 1. Browser membuka `src/index.html` yang berisi tag `<app-root></app-root>`.
 2. `src/main.ts` menjalankan `bootstrapApplication(App, appConfig)`.
@@ -18,20 +13,7 @@ flowchart LR
 
 ## 2. Alur Komponen & Data
 
-```mermaid
-flowchart TD
-  App["App (selectedUserId)"] --> Header["HeaderComponent"]
-  App -- "[user], [selected]" --> User["UserComponent"]
-  User -- "(select) userId" --> App
-  App -- "[userId], [name]" --> Tasks["TasksComponent"]
-  Tasks -- "[task]" --> Task["TaskComponent"]
-  Tasks -- "[userId]" --> NewTask["NewTaskComponent"]
-  NewTask -- "(close)" --> Tasks
-  Tasks --> Service["TasksService (Signal)"]
-  Task --> Service
-  NewTask --> Service
-  Service --> Storage["LocalStorageTaskStorage"]
-```
+![Alur Komponen dan Data](./component-data-flow.png)
 
 ## 3. Alur Interaksi Utama
 
